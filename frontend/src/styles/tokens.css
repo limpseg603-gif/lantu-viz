@@ -1,0 +1,97 @@
+/* ══════════════════════════════════════════════════════════
+   澜图 · 设计 token
+   一套 ground / 一层 ink / 一个 accent。
+   彩色只出现在数据上（水质六级色带、流域色系），界面本身保持中性。
+   ══════════════════════════════════════════════════════════ */
+:root {
+  /* 表面：靠色调台阶分层，不靠阴影 */
+  --bg: #080f1a;
+  --surface: #0e1929;
+  --surface-2: #132135;
+  --surface-3: #182a42;
+  --line: #1e2e46;
+  --line-strong: #2b3f5b;
+
+  /* 墨色。ink-mute 的对底对比度取到 4.5:1 以上，避免小字在暗底上发灰 */
+  --ink: #e6edf7;
+  --ink-dim: #9aabc6;
+  --ink-mute: #7d8ca5;
+
+  /* 单一强调色 */
+  --accent: #3fd8c4;
+  --accent-soft: #1b5b56;
+  --amber: #f2b441;
+  --danger: #e2445c;
+
+  /* 水质六级色带（与 matplotlib / 后端 config 严格一致） */
+  --wq-1: #3fd8c4;
+  --wq-2: #4fb8e8;
+  --wq-3: #7c8cf8;
+  --wq-4: #f2b441;
+  --wq-5: #f27a4e;
+  --wq-6: #e2445c;
+  --wq-na: #5b6480;
+
+  /* 字体：一个家族；中文走系统黑体，数字用等宽数位 */
+  --font: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei",
+    "Source Han Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --r-sm: 3px;
+  --r-md: 5px;
+
+  --pad: 24px;
+  --rail: 212px;
+  --header: 58px;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 13.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--accent-soft); color: #fff; }
+
+/* 数字统一等宽数位，列能对齐 */
+.num, .kpi-value, table td, table th, .mono-fig {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+
+/* 滚动条：细、暗、不抢注意力 */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 99px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover { background: #3a5171; }
