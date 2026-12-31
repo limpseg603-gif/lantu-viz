@@ -63,3 +63,7 @@ data/                  geo（地图边界）、processed（清洗后 CSV）、sn
 - 数据快照为公开平台抓取，仅用于研究与展示；仓库内附 3 个近期快照，完整趋势可用采集器继续累积。
 - `.env` 不随仓库分发，复制 `.env.example` 后填写自己的 DeepSeek Key。
 - 视觉与图表在无 Key 时可正常浏览；LLM 分析在无 Key 时回退规则计划。
+
+## License
+
+[MIT](LICENSE) © 2026 沈屹涵
